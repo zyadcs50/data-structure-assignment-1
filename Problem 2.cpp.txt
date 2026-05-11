@@ -1,0 +1,115 @@
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+#ifdef DEBUG
+#define PrintStep(rotatedSort, mid, l, r) rotatedSort->print(mid, l, r)
+
+#else
+#define PrintStep(rotatedSort, mid, l, r)
+#endif
+
+// #define PrintStep(rotatedSort, mid, l, r) rotatedSort->print(mid, l, r)
+
+class RotatedSort
+{
+private:
+    int comparision = 0;
+    vector<int> arr;
+
+public:
+    RotatedSort(vector<int> array)
+    {
+        arr = array;
+    }
+
+    int getComparision()
+    {
+        return comparision;
+    }
+    vector<int> getArray()
+    {
+        return arr;
+    }
+    void print(int mid, int l, int r)
+    {
+        cout << "Mid: " << mid << " left: " << l << " Right: " << r << " \n";
+        cout << "Element: " << arr[mid] << "\n======================================\n";
+        for (int i = l; i < r; i++)
+        {
+            cout << arr[i] << " ";
+        }
+        cout << "\n";
+    }
+
+    bool comparisionF(int mid, int &l, int &r, int element)
+    {
+
+        if (arr[mid] == element)
+        {
+            comparision++;
+            return true;
+        }
+        if (arr[l] == arr[mid] && arr[mid] == arr[r])
+        {
+            l++;
+            r--;
+        }
+        else if (element < arr[0])
+        {
+            comparision++;
+            l = mid + 1;
+        }
+        else
+        {
+            comparision++;
+            r = mid - 1;
+        }
+        return false;
+    }
+
+    int search(int element)
+    {
+
+        int n = arr.size();
+        int l = 0, r = n - 1;
+
+        int fir = arr[0];
+
+        while (l <= r)
+        {
+            int mid = l + (r - l) / 2;
+            if (comparisionF(mid, l, r, element))
+            {
+                return mid;
+            }
+            PrintStep(this, mid, l, r);
+            // print(mid, l, r);
+        }
+        return -1;
+    }
+};
+
+int main()
+{
+    int n;
+    cin >> n;
+    vector<int> arr(n);
+    for (int i = 0; i < n; i++)
+    {
+        cin >> arr[i];
+    }
+
+    RotatedSort obj1(arr);
+
+    int element;
+    cin >> element;
+
+    cout << "the index is: " << obj1.search(element) << "\n";
+    cout << "Total Comparision: " << obj1.getComparision() << "\n";
+}
+
+// Time Complexity
+// Worst & avg: O(log n)
+// Best: O(1)
